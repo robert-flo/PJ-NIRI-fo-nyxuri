@@ -348,7 +348,7 @@ Singleton {
         root._scanStarted = false;
         const folder = PersonalizationConfig.wallpaperFolder;
         const scanRoot = folder.charAt(0) === "-" ? "./" + folder : folder;
-        scanProcess.command = ["find", scanRoot, "-type", "f", "(", "-iname", "*.jpg",
+        scanProcess.command = ["find", "-L", scanRoot, "-type", "f", "(", "-iname", "*.jpg",
                                "-o", "-iname", "*.jpeg", "-o", "-iname", "*.png", "-o", "-iname", "*.webp",
                                "-o", "-iname", "*.bmp", "-o", "-iname", "*.gif", ")", "-print0"];
         scanProcess.running = false;
